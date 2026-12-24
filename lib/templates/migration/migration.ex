@@ -40,41 +40,27 @@ defmodule EctoCooler.Templates.Migration do
   def options(binary_id: false), do: nil
   def options(binary_id: true), do: ", primary_key: false"
 
-  def fields(nil, binary_id), do: fields([], binary_id)
-  def fields([], true), do: [create_field(["id", "binary_id"])]
-  def fields([], false), do: []
+  def fields(attributes, binary_id) do
+    attributes = if binary_id, do: ["id:binary_id" | attributes], else: attributes
 
-  def fields(attributes, true) do
-    ["id:binary_id" | attributes]
-    |> Enum.map(&create_field(&1))
+    Enum.map(attributes, &create_field(String.split(&1, ":"), binary_id))
   end
 
-  def fields(attributes, false), do: Enum.map(attributes, &create_field(&1))
-
-  defp create_field(attr) when is_binary(attr) do
-    create_field(String.split(attr, ":"))
-  end
-
-  defp create_field(["id", _]) do
+  defp create_field(["id", _], _) do
     "add :id, :binary_id, primary_key: true, null: false"
   end
 
-  defp create_field([field, "references", table] = list) when is_list(list) do
-    type =
-      if Env.binary_id?() do
-        ", type: :binary_id"
-      else
-        ""
-      end
+  defp create_field([field, "references", table], binary_id) do
+    type = if binary_id, do: ", type: :binary_id", else: ""
 
     "add :#{field}, references(:#{table}#{type}), null: false"
   end
 
-  defp create_field([field, type, "null"] = list) when is_list(list) do
+  defp create_field([field, type, "null"], _) do
     "add :#{field}, :#{translate_type(type)}"
   end
 
-  defp create_field([field, type] = list) when is_list(list) do
+  defp create_field([field, type], _) do
     "add :#{field}, :#{translate_type(type)}, null: false"
   end
 

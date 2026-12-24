@@ -45,7 +45,6 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0
           ref: ${{ inputs.tag || github.ref }}
 
       - name: Set up Elixir & OTP
@@ -59,9 +58,6 @@ jobs:
 
       - name: Run tests
         run: mix test
-
-      - name: Build hex package
-        run: mix hex.build
 
       - name: Publish to Hex.pm
         env:
