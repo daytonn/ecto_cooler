@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 # Unreleased
 
+# [3.0.0]
+
+### Changed
+- Fix generators, validate resource options and repair the release pipeline
+
 ### Changed
 - `resource` raises `ArgumentError` for unknown presets, unknown function names in `:only`/`:except`, or when both are given
 - `all` passes unrecognized options such as `:prefix` on to `Ecto.Repo.all/2` instead of ignoring them

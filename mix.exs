@@ -1,7 +1,7 @@
 defmodule EctoCooler.MixProject do
   use Mix.Project
 
-  @version "2.0.9"
+  @version "3.0.0"
   def project do
     [
       aliases: aliases(),
