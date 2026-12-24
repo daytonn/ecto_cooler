@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - `resource` raises `ArgumentError` for unknown option names, such as a misspelled `:only`
+- Generated functions have shorter docs and more accurate specs
 
 # [3.0.0]
 

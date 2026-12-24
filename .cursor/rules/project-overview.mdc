@@ -14,6 +14,7 @@ EctoCooler is an Elixir library that eliminates boilerplate code involved in def
 - [lib/ecto_cooler.ex](mdc:lib/ecto_cooler.ex) - Main module with DSL macros
 - [lib/resource_functions.ex](mdc:lib/resource_functions.ex) - Core CRUD function implementations
 - [lib/helpers.ex](mdc:lib/helpers.ex) - Utility functions for schema name handling and pluralization
+- [lib/docs.ex](mdc:lib/docs.ex) - Documentation text for each generated function
 - [lib/option_parser.ex](mdc:lib/option_parser.ex) - Configuration parsing for resource generation
 
 ## Core Functionality
