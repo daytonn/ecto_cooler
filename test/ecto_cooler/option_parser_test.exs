@@ -332,6 +332,10 @@ defmodule EctoCooler.OptionParserTest do
       assert_raise ArgumentError, ~r/:creat/, fn -> OptionParser.parse("", only: [:creat]) end
     end
 
+    test "it raises for unknown option names" do
+      assert_raise ArgumentError, ~r/:onyl/, fn -> OptionParser.parse("", onyl: [:get]) end
+    end
+
     test "it raises for an unknown preset" do
       assert_raise ArgumentError, ~r/:raed/, fn -> OptionParser.parse("", :raed) end
     end

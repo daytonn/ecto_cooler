@@ -76,6 +76,8 @@ defmodule EctoCooler.OptionParser do
   end
 
   defp validate_options!(options) do
+    Keyword.validate!(options, [:only, :except, :suffix])
+
     if options[:only] && options[:except] do
       raise ArgumentError, "resource accepts either :only or :except, not both"
     end
