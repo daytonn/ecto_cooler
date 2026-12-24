@@ -8,7 +8,6 @@ defmodule EctoCooler.MixProject do
       app: :ecto_cooler,
       deps: deps(),
       description: description(),
-      dialyzer: [plt_add_apps: [:mix]],
       docs: [
         main: "readme",
         extras: ["README.md"],
@@ -24,7 +23,7 @@ defmodule EctoCooler.MixProject do
 
   # Specifies which paths to compile per environment.
   defp elixirc_paths(:test), do: ["lib", "test/support"]
-  defp elixirc_paths(_), do: ["lib", "lib/mix/tasks"]
+  defp elixirc_paths(_), do: ["lib"]
 
   defp aliases do
     [
@@ -42,25 +41,22 @@ defmodule EctoCooler.MixProject do
     [
       files: ["lib", "mix.exs", "README*", "LICENSE*", "usage-rules.md"],
       maintainers: ["Dayton Nolan"],
-      licenses: ["Apache 2.0"],
+      licenses: ["Apache-2.0"],
       links: %{"GitHub" => "https://github.com/daytonn/ecto_cooler"}
     ]
   end
 
   # Run "mix help compile.app" to learn about applications.
   def application do
-    [extra_applications: [:logger, :bunt, :eex]]
+    [extra_applications: [:logger, :eex]]
   end
 
   # Run "mix help deps" to learn about dependencies.
   defp deps do
     [
-      {:bunt, "~> 1.0"},
       {:drops_inflector, "~> 0.1.0"},
       {:ecto_sql, ">= 3.13.2"},
       {:ex_doc, ">= 0.38.2", only: :dev, runtime: false},
-      {:git_ops, "~> 2.0", only: [:dev], runtime: false},
-      {:igniter, "~> 0.5", only: [:dev, :test]},
       {:postgrex, ">= 0.20.0", only: [:test]}
     ]
   end

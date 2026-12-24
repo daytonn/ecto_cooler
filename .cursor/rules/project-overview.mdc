@@ -40,5 +40,4 @@ end
 ## Dependencies
 - `ecto_sql` - For database operations
 - `inflex` - For pluralization
-- `bunt` - For colored output
 - `postgrex` - For PostgreSQL testing

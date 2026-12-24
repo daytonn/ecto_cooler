@@ -6,6 +6,7 @@ defmodule EctoCooler.TestSchema.Person do
     field(:first_name, :string)
     field(:last_name, :string)
     field(:age, :integer)
+    has_many(:peers, __MODULE__, foreign_key: :age, references: :age)
   end
 
   @doc false

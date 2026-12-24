@@ -98,15 +98,15 @@ defmodule EctoCooler.ResourceFunctions do
   @spec all(Ecto.Repo.t(), module, Keyword.t()) :: list(Ecto.Schema.t())
 
   def all(repo, schema, options \\ []) do
-    preloads = Keyword.get(options, :preloads, [])
-    order_opts = Keyword.get(options, :order_by, [])
-    conditions = Keyword.get(options, :where, [])
+    {preloads, options} = Keyword.pop(options, :preloads, [])
+    {order_opts, options} = Keyword.pop(options, :order_by, [])
+    {conditions, repo_opts} = Keyword.pop(options, :where, [])
 
     schema
     |> maybe_preload(preloads)
     |> maybe_order_by(order_opts)
     |> maybe_where(conditions)
-    |> repo.all([])
+    |> repo.all(repo_opts)
   end
 
   @spec update(Ecto.Repo.t(), module, Ecto.Schema.t(), map() | Keyword.t()) ::

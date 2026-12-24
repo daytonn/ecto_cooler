@@ -10,28 +10,9 @@ defmodule EctoCooler.Templates.Migration do
     [:assigns]
   )
 
-  defp maybe_set_binary_id(true, _), do: true
-  defp maybe_set_binary_id(false, nil), do: false
-
-  defp maybe_set_binary_id(false, app_slug) when is_atom(app_slug) do
-    case Application.fetch_env(app_slug, :generators) do
-      :error ->
-        false
-
-      {:ok, opts} ->
-        Keyword.get(opts, :binary_id, false)
-    end
-  end
-
   def create_migration([schema_name | [table_name | attributes]]) do
     app_name = Env.get(:app_name, "MyApp")
-    app_slug = Env.get(:app_slug, nil)
-
-    binary_id =
-      :generators
-      |> Env.get([])
-      |> Keyword.get(:binary_id, false)
-      |> maybe_set_binary_id(app_slug)
+    binary_id = Env.binary_id?()
 
     repo_name = Drops.Inflector.pluralize(schema_name)
     options = options(binary_id: binary_id)
@@ -53,10 +34,7 @@ defmodule EctoCooler.Templates.Migration do
     path = Path.expand(migration_dir)
     filepath = "#{path}/#{filename}"
 
-    File.mkdir_p!(path)
-    File.write!(filepath, content)
-
-    {:ok, filepath}
+    Mix.Generator.create_file(filepath, content)
   end
 
   def options(binary_id: false), do: nil
@@ -83,7 +61,7 @@ defmodule EctoCooler.Templates.Migration do
 
   defp create_field([field, "references", table] = list) when is_list(list) do
     type =
-      if Keyword.get(Env.get(:generators, []), :binary_id) do
+      if Env.binary_id?() do
         ", type: :binary_id"
       else
         ""

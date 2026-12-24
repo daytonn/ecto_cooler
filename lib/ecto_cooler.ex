@@ -237,7 +237,7 @@ defmodule EctoCooler do
             {:ok, %#{schema_name}{id: 123}}
 
             #{delete.name}(%#{schema_name}{id: 456})
-            {:error, %Ecto.Changeset{}}
+            ** (Ecto.StaleEntryError)
 
         """
         @spec unquote(delete.name)(Ecto.Schema.t()) ::
@@ -249,7 +249,7 @@ defmodule EctoCooler do
 
       if delete = Map.get(functions, :delete!, nil) do
         @doc """
-        Same as #{get_in(functions, [:delete, :name])}/1 but returns the struct or raises if the changeset is invalid.
+        Same as #{get_in(functions, [:delete, :name])}/1 but returns the struct instead of an :ok tuple.
 
         ## Examples
             #{delete.name}(%#{schema_name}{id: 123})
@@ -360,12 +360,6 @@ defmodule EctoCooler do
             #{update.name}(%#{schema_name}{id: 123}, attribute: "updated attribute")
             {:ok, %#{schema_name}{id: 123, attribute: "updated attribute"}}
 
-            #{update.name}(%#{schema_name}{id: 123}, %{}, force: true)
-            {:ok, %#{schema_name}{id: 123, attribute: "updated attribute"}}
-
-            #{update.name}(%#{schema_name}{id: 123}, %{}, prefix: "my_prefix")
-            {:ok, %#{schema_name}{id: 123, attribute: "updated attribute"}}
-
             #{update.name}(%#{schema_name}{id: 123}, %{invalid: "invalid"})
             {:error, %Ecto.Changeset{}}
         """
@@ -382,12 +376,6 @@ defmodule EctoCooler do
 
         ## Examples
             #{update.name}(%#{schema_name}{id: 123}, %{attribute: "updated attribute"})
-            %#{schema_name}{id: 123, attribute: "updated attribute"}
-
-            #{update.name}(%#{schema_name}{id: 123}, %{}, force: true)
-            %#{schema_name}{id: 123, attribute: "updated attribute"}
-
-            #{update.name}(%#{schema_name}{id: 123}, %{}, prefix: "my_prefix")
             %#{schema_name}{id: 123, attribute: "updated attribute"}
 
             #{update.name}(%#{schema_name}{id: 123}, %{invalid: "invalid"})

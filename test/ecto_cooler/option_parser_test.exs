@@ -326,6 +326,23 @@ defmodule EctoCooler.OptionParserTest do
     end
   end
 
+  describe "parse/2 with invalid options" do
+    test "it raises for unknown function names" do
+      assert_raise ArgumentError, ~r/:delet/, fn -> OptionParser.parse("", except: [:delet]) end
+      assert_raise ArgumentError, ~r/:creat/, fn -> OptionParser.parse("", only: [:creat]) end
+    end
+
+    test "it raises for an unknown preset" do
+      assert_raise ArgumentError, ~r/:raed/, fn -> OptionParser.parse("", :raed) end
+    end
+
+    test "it raises when given both only and except" do
+      assert_raise ArgumentError, ~r/not both/, fn ->
+        OptionParser.parse("", only: [:get], except: [:delete])
+      end
+    end
+  end
+
   describe "create_suffix/2" do
     defmodule TestSchema do
     end

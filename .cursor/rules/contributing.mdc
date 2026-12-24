@@ -33,7 +33,6 @@ mix test
 ### Elixir Conventions
 - Follow the [Elixir Style Guide](mdc:https:/github.com/christopheradams/elixir_style_guide)
 - Use `mix format` to format code
-- Run `mix dialyzer` for type checking
 - Ensure all tests pass before submitting
 
 ### Documentation
@@ -82,7 +81,7 @@ mix test
 ### Important Files
 - [mix.exs](mdc:mix.exs) - Project configuration
 - [CHANGELOG.md](mdc:CHANGELOG.md) - Version history
-- [LICENSE](mdc:LICENSE) - Project license
+- [LICENSE.txt](mdc:LICENSE.txt) - Project license
 - [docker-compose.yml](mdc:docker-compose.yml) - Test database setup
 
 ## Release Process

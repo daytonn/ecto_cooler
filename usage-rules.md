@@ -65,6 +65,7 @@ get_by(%{title: "Example"}, preloads: [:comments])
 - `change/2` - Returns a changeset: `%Ecto.Changeset{}`
 - `changeset/0` - Returns a blank changeset: `%Ecto.Changeset{}`
 - `create/1`, `update/2`, `delete/1` - Returns tuple: `{:ok, %Post{}}` or `{:error, %Ecto.Changeset{}}`
+- `delete/1` raises `Ecto.StaleEntryError` if the record no longer exists
 - `create!/1` - Returns struct or raises: `%Post{}` or `Ecto.InvalidChangesetError`
 - `update!/2` - Returns struct or raises: `%Post{}` or `Ecto.InvalidChangesetError`
 - `delete!/1` - Returns struct or raises: `%Post{}` or `Ecto.StaleEntryError`
@@ -79,7 +80,7 @@ get_by(%{title: "Example"}, preloads: [:comments])
 ## Common Mistakes to Avoid
 
 1. Don't use `use EctoCooler` without `using_repo/1` macro
-2. Don't combine `:only` and `:except` options
+2. Don't combine `:only` and `:except` options, or misspell a function name in them (raises `ArgumentError`)
 3. Don't expect function name customization beyond `suffix: true`
 4. Don't forget to alias both Repo and Schema modules
 5. Remember that configuration is only needed for generators, not runtime usage
@@ -146,7 +147,7 @@ mix ecto_cooler.resources MyApp.Repo.Posts
 Generators accept attributes in these formats:
 - `field:type` - Standard field (e.g., `title:string`, `age:integer`) with `null: false` in migration
 - `field:type:null` - Nullable field (e.g., `bio:string:null`) — omits `null: false`, excluded from `validate_required`
-- `field:references:table` - Foreign key (e.g., `user_id:references:users`)
+- `field:references:table` - Foreign key (e.g., `user_id:references:users`), castable and required; set ownership ids from the session, never from user input
 
 Type aliases: `string` -> `:text`, `int` -> `:integer`, `bool` -> `:boolean`, `json` -> `:map`
 

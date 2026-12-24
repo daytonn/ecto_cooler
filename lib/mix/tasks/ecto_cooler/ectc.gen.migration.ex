@@ -23,11 +23,5 @@ defmodule Mix.Tasks.Ectc.Gen.Migration do
   alias EctoCooler.Templates.Migration
 
   @impl Mix.Task
-  def run(args) do
-    args
-    |> Migration.create_migration()
-    |> print_filepath()
-  end
-
-  defp print_filepath({:ok, filepath}), do: Mix.shell().info("* creating #{filepath}")
+  def run(args), do: Migration.create_migration(args)
 end

@@ -69,6 +69,32 @@ defmodule EctoCooler.DefaultsTest do
       result = People.all(where: [age: 42])
       assert length(result) == 1
     end
+
+    test "it orders and preloads" do
+      for age <- [30, 42], do: Repo.insert!(struct(Person, %{@person_attributes | age: age}))
+
+      result = People.all(order_by: [desc: :age], preloads: [:peers])
+
+      assert [%{age: 42, peers: [%{age: 42}]}, %{age: 30, peers: [%{age: 30}]}] = result
+    end
+
+    test "it passes other options to the repo" do
+      assert_raise Postgrex.Error, ~r/missing_prefix/, fn ->
+        People.all(prefix: "missing_prefix")
+      end
+    end
+  end
+
+  describe "preloads" do
+    test "every single-record read accepts them" do
+      %{id: id} = Repo.insert!(struct(Person, @person_attributes))
+      options = [preloads: [:peers]]
+
+      assert %{peers: [%{id: ^id}]} = People.get(id, options)
+      assert %{peers: [%{id: ^id}]} = People.get!(id, options)
+      assert %{peers: [%{id: ^id}]} = People.get_by([age: 42], options)
+      assert %{peers: [%{id: ^id}]} = People.get_by!([age: 42], options)
+    end
   end
 
   describe "change" do
