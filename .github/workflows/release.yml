@@ -105,7 +105,7 @@ jobs:
           git tag -a "v${{ steps.version_update.outputs.new_version }}" \
             -m "Release version ${{ steps.version_update.outputs.new_version }}"
           
-          git push origin HEAD:main --follow-tags
+          git push --atomic origin HEAD:main --follow-tags
 
   publish:
     needs: release

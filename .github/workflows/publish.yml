@@ -4,6 +4,13 @@ on:
   push:
     tags:
       - "v*"
+  # Manual retry for a tag that was never published.
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing tag to publish, e.g. v3.0.0
+        required: true
+        type: string
   # Tags pushed with GITHUB_TOKEN do not trigger workflows, so release.yml calls this one.
   workflow_call:
     inputs:
@@ -17,7 +24,7 @@ jobs:
     permissions:
       contents: read
     environment:
-      name: hex
+      name: Release
     
     services:
       postgres:
