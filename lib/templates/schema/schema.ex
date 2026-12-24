@@ -37,8 +37,6 @@ defmodule EctoCooler.Templates.Schema do
     Mix.Generator.create_file(filepath, content)
   end
 
-  def fields(nil), do: []
-  def fields([]), do: []
   def fields(attributes), do: Enum.map(attributes, &create_field(&1))
 
   defp attribute_names(attributes) do
@@ -51,15 +49,11 @@ defmodule EctoCooler.Templates.Schema do
     create_field(String.split(attr, ":"))
   end
 
-  defp create_field([field, "references", _] = list) when is_list(list) do
+  defp create_field([field, "references", _]) do
     "field :#{field}, #{reference_type(Env.binary_id?())}"
   end
 
-  defp create_field([field, type, "null"] = list) when is_list(list) do
-    "field :#{field}, :#{translate_type(type)}"
-  end
-
-  defp create_field([field, type] = list) when is_list(list) do
+  defp create_field([field, type | rest]) when rest in [[], ["null"]] do
     "field :#{field}, :#{translate_type(type)}"
   end
 

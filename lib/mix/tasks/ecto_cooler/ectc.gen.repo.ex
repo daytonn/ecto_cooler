@@ -29,13 +29,9 @@ defmodule Mix.Tasks.Ectc.Gen.Repo do
   @help "mix ectc.gen.repo Posts Post posts title:string"
 
   @impl Mix.Task
-  def run([]), do: print_help()
+  def run(args) when length(args) < 4, do: print_help()
 
-  def run(args) when is_list(args) and length(args) < 4, do: print_help()
-
-  def run(args) when is_list(args) do
-    [_ | rest] = args
-
+  def run([_ | rest] = args) do
     Repo.create_context(args)
     Schema.create_schema(rest)
     Migration.create_migration(rest)

@@ -52,8 +52,7 @@ defmodule EctoCooler.ResourceFunctions do
   @spec get(Ecto.Repo.t(), module, term(), Keyword.t()) :: Ecto.Schema.t() | nil
 
   def get(repo, schema, id, options \\ []) do
-    preloads = Keyword.get(options, :preloads, [])
-    repo_opts = Keyword.delete(options, :preloads)
+    {preloads, repo_opts} = Keyword.pop(options, :preloads, [])
 
     schema
     |> preload(^preloads)
@@ -63,8 +62,7 @@ defmodule EctoCooler.ResourceFunctions do
   @spec get!(Ecto.Repo.t(), module, term(), Keyword.t()) :: Ecto.Schema.t()
 
   def get!(repo, schema, id, options \\ []) do
-    preloads = Keyword.get(options, :preloads, [])
-    repo_opts = Keyword.delete(options, :preloads)
+    {preloads, repo_opts} = Keyword.pop(options, :preloads, [])
 
     schema
     |> preload(^preloads)
@@ -75,8 +73,7 @@ defmodule EctoCooler.ResourceFunctions do
           Ecto.Schema.t() | nil
 
   def get_by(repo, schema, attributes, options \\ []) do
-    preloads = Keyword.get(options, :preloads, [])
-    repo_opts = Keyword.delete(options, :preloads)
+    {preloads, repo_opts} = Keyword.pop(options, :preloads, [])
 
     schema
     |> preload(^preloads)
@@ -87,8 +84,7 @@ defmodule EctoCooler.ResourceFunctions do
           Ecto.Schema.t()
 
   def get_by!(repo, schema, attributes, options \\ []) do
-    preloads = Keyword.get(options, :preloads, [])
-    repo_opts = Keyword.delete(options, :preloads)
+    {preloads, repo_opts} = Keyword.pop(options, :preloads, [])
 
     schema
     |> preload(^preloads)
