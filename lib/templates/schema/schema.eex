@@ -17,6 +17,6 @@ defmodule <%= assigns.app_name %>.<%= assigns.schema_namespace %>.<%= assigns.sc
   def changeset(<%= assigns.instance_name %>, attrs) do
     <%= assigns.instance_name %>
     |> cast(attrs, [<%= assigns.attributes %>])
-    |> validate_required([<%= assigns.attributes %>])
+    |> validate_required([<%= assigns.required_attributes %>])
   end
 end

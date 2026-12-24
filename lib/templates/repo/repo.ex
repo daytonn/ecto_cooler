@@ -10,7 +10,7 @@ defmodule EctoCooler.Templates.Repo do
     [:assigns]
   )
 
-  def create_context([repo_name | _]) do
+  def create_context([repo_name, schema_name | _]) do
     [suffix: suffix] = Env.get(:resources, suffix: false)
 
     app_name = Env.get(:app_name, "EctoCooler")
@@ -18,7 +18,7 @@ defmodule EctoCooler.Templates.Repo do
     assigns = %{
       app_name: app_name,
       repo_name: repo_name,
-      schema_name: Drops.Inflector.singularize(repo_name),
+      schema_name: schema_name,
       suffix: suffix,
       repo_namespace: Env.get(:repo_namespace, "Repo"),
       schema_namespace: Env.get(:schema_namespace, "Schema")
@@ -33,9 +33,6 @@ defmodule EctoCooler.Templates.Repo do
     path = Path.expand(repo_dir)
     filepath = "#{path}/#{repo_filename}"
 
-    File.mkdir_p!(path)
-    File.write!(filepath, content)
-
-    {:ok, filepath}
+    Mix.Generator.create_file(filepath, content)
   end
 end

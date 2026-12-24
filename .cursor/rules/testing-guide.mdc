@@ -13,12 +13,9 @@ alwaysApply: true
 - [test/support/test_schema/person.ex](mdc:test/support/test_schema/person.ex) - Test schema for CRUD operations
 
 ### Test Categories
-- [test/ecto_cooler/read_test.exs](mdc:test/ecto_cooler/read_test.exs) - Read operation tests
-- [test/ecto_cooler/read_write_test.exs](mdc:test/ecto_cooler/read_write_test.exs) - Read/write operation tests
+- [test/ecto_cooler/resource_options_test.exs](mdc:test/ecto_cooler/resource_options_test.exs) - Which functions each option generates
+- [test/generators_test.exs](mdc:test/generators_test.exs) - Generator tests
 - [test/ecto_cooler/option_parser_test.exs](mdc:test/ecto_cooler/option_parser_test.exs) - Option parsing tests
-- [test/ecto_cooler/except_filter_test.exs](mdc:test/ecto_cooler/except_filter_test.exs) - Except filter tests
-- [test/ecto_cooler/only_filter_test.exs](mdc:test/ecto_cooler/only_filter_test.exs) - Only filter tests
-- [test/ecto_cooler/with_suffix_test.exs](mdc:test/ecto_cooler/with_suffix_test.exs) - Suffix option tests
 - [test/ecto_cooler/defaults_test.exs](mdc:test/ecto_cooler/defaults_test.exs) - Default behavior tests
 
 ## Test Database Setup
@@ -27,7 +24,7 @@ alwaysApply: true
 - [priv/test_repo/migrations/20200410023114_create_people.exs](mdc:priv/test_repo/migrations/20200410023114_create_people.exs) - Creates people table for testing
 
 ### Test Repository
-- [lib/test_repo.ex](mdc:lib/test_repo.ex) - Test repository configuration
+- [test/support/test_repo.ex](mdc:test/support/test_repo.ex) - Test repository configuration
 - Uses PostgreSQL via [docker-compose.yml](mdc:docker-compose.yml)
 
 ## Testing Patterns
@@ -68,7 +65,7 @@ end
 mix test
 
 # Run specific test file
-mix test test/ecto_cooler/read_test.exs
+mix test test/ecto_cooler/defaults_test.exs
 
 # Run tests with coverage
 mix test --cover

@@ -34,22 +34,12 @@ defmodule Mix.Tasks.Ectc.Gen.Repo do
   def run(args) when is_list(args) and length(args) < 4, do: print_help()
 
   def run(args) when is_list(args) do
-    args
-    |> Repo.create_context()
-    |> print_filepath()
-
     [_ | rest] = args
 
-    rest
-    |> Schema.create_schema()
-    |> print_filepath()
-
-    rest
-    |> Migration.create_migration()
-    |> print_filepath()
+    Repo.create_context(args)
+    Schema.create_schema(rest)
+    Migration.create_migration(rest)
   end
 
-  defp print_help(), do: Bunt.puts([:red, "\n#{@help}"])
-
-  defp print_filepath({:ok, filepath}), do: Mix.shell().info("* creating #{filepath}")
+  defp print_help(), do: Mix.shell().error("\n#{@help}")
 end

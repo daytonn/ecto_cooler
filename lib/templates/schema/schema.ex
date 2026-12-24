@@ -11,11 +11,6 @@ defmodule EctoCooler.Templates.Schema do
   )
 
   def create_schema([schema_name | [table_name | attributes]]) do
-    binary_id =
-      :generators
-      |> Env.get([])
-      |> Keyword.get(:binary_id, false)
-
     instance_name = Drops.Inflector.singularize(table_name)
     app_name = Env.get(:app_name, "EctoCooler")
 
@@ -23,11 +18,13 @@ defmodule EctoCooler.Templates.Schema do
       app_name: app_name,
       schema_name: schema_name,
       schema_namespace: Env.get(:schema_namespace, "Schema"),
-      binary_id: binary_id,
+      binary_id: Env.binary_id?(),
       table_name: table_name,
       instance_name: instance_name,
       fields: fields(attributes),
-      attributes: validated_attributes(attributes)
+      attributes: attribute_names(attributes),
+      required_attributes:
+        attributes |> Enum.reject(&String.ends_with?(&1, ":null")) |> attribute_names()
     }
 
     content = generate(assigns)
@@ -37,23 +34,17 @@ defmodule EctoCooler.Templates.Schema do
     path = Path.expand(schema_dir)
     filepath = "#{path}/#{instance_name}.ex"
 
-    File.mkdir_p!(path)
-    File.write!(filepath, content)
-    {:ok, filepath}
+    Mix.Generator.create_file(filepath, content)
   end
 
   def fields(nil), do: []
   def fields([]), do: []
   def fields(attributes), do: Enum.map(attributes, &create_field(&1))
 
-  def validated_attributes(nil), do: []
-  def validated_attributes([]), do: []
-
-  def validated_attributes(attributes) do
-    attributes
-    |> Enum.map(&create_attribute(&1))
-    |> Enum.reject(&is_nil(&1))
-    |> Enum.join(", ")
+  defp attribute_names(attributes) do
+    Enum.map_join(attributes, ", ", fn attribute ->
+      ":" <> (attribute |> String.split(":") |> hd())
+    end)
   end
 
   defp create_field(attr) when is_binary(attr) do
@@ -61,25 +52,23 @@ defmodule EctoCooler.Templates.Schema do
   end
 
   defp create_field([field, "references", _] = list) when is_list(list) do
-    "field :#{field}, #{reference_type(Env.get(:generators, []))}"
+    "field :#{field}, #{reference_type(Env.binary_id?())}"
   end
 
   defp create_field([field, type, "null"] = list) when is_list(list) do
-    "field :#{field}, :#{type}"
+    "field :#{field}, :#{translate_type(type)}"
   end
 
   defp create_field([field, type] = list) when is_list(list) do
-    "field :#{field}, :#{type}"
+    "field :#{field}, :#{translate_type(type)}"
   end
 
-  defp reference_type(binary_id: true), do: ":binary_id"
-  defp reference_type(_), do: ":integer"
+  defp reference_type(true), do: ":binary_id"
+  defp reference_type(false), do: ":integer"
 
-  defp create_attribute(attribute) when is_binary(attribute) do
-    create_attribute(String.split(attribute, ":"))
-  end
-
-  defp create_attribute([_, "references", _] = list) when is_list(list), do: nil
-  defp create_attribute([_, _, "null"] = list) when is_list(list), do: nil
-  defp create_attribute([attribute, _] = list) when is_list(list), do: ":#{attribute}"
+  defp translate_type("int"), do: "integer"
+  defp translate_type("text"), do: "string"
+  defp translate_type("bool"), do: "boolean"
+  defp translate_type("json"), do: "map"
+  defp translate_type(type), do: type
 end

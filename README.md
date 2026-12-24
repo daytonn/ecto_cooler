@@ -335,6 +335,8 @@ Accepts the following keyword options:
 - `order_by` - an Ecto order_by clause
 - `where` - a keyword list of field/value pairs to filter by
 
+Any other option (e.g. `prefix`) is passed on to `Ecto.Repo.all/2`.
+
 ```elixir
 iex> Posts.all()
 [%Post{id: 1}]
@@ -449,14 +451,14 @@ iex> Posts.create!(%{invalid: "invalid"})
 
 #### Posts.delete
 
-Deletes a given `%Post{}` from the data store, returning an `:ok`/`:error` tuple.
+Deletes a given `%Post{}` from the data store, returning an `:ok`/`:error` tuple. Raises `Ecto.StaleEntryError` if the record no longer exists.
 
 ```elixir
 iex> Posts.delete(%Post{id: 1})
 {:ok, %Post{id: 1}}
 
 iex> Posts.delete(%Post{id: 999})
-{:error, %Ecto.Changeset{}}
+** (Ecto.StaleEntryError)
 ```
 
 #### Posts.delete!
@@ -574,6 +576,8 @@ iex> Posts.update!(%Post{id: 1}, %{invalid: "invalid"})
 ## Generators
 
 Generators are `EctoCooler` replacements for Phoenix Context and Schema generators. They create files that follow EctoCooler conventions out of the box.
+
+Generators ask before overwriting an existing file.
 
 All generators require the `app_name` and `app_slug` configuration options to be set. See [Configuration](#configuration) for details.
 
@@ -727,16 +731,19 @@ All generators accept attributes in the format `field:type`. Available formats:
 |---|---|---|
 | `field:type` | `title:string` | Standard field with `null: false` in migration, included in `validate_required` |
 | `field:type:null` | `bio:string:null` | Nullable field — omits `null: false` in migration, excluded from `validate_required` |
-| `field:references:table` | `user_id:references:users` | Foreign key reference |
+| `field:references:table` | `user_id:references:users` | Required foreign key reference, included in `cast` and `validate_required` |
+
+**Security:** foreign keys are castable, so never pass raw user input for ownership fields. Set `user_id` and similar from the session, not from request params.
 
 **Supported type aliases:**
 
-| Alias | Ecto Type |
-|---|---|
-| `string` | `:text` |
-| `int` | `:integer` |
-| `bool` | `:boolean` |
-| `json` | `:map` |
+| Alias | Migration type | Schema type |
+|---|---|---|
+| `string` | `:text` | `:string` |
+| `text` | `:text` | `:string` |
+| `int` | `:integer` | `:integer` |
+| `bool` | `:boolean` | `:boolean` |
+| `json` | `:map` | `:map` |
 
 All other types (e.g., `integer`, `float`, `date`, `utc_datetime`) are passed through as-is.
 
@@ -790,6 +797,7 @@ When a pull request with a conventional commit branch name is merged to main:
    - Adds the PR title to the appropriate section (Added/Changed/Fixed)
 4. **Release Tag**: Creates and pushes a git tag with the new version
 5. **Commit**: Commits the version and changelog changes to main
+6. **Publish**: Publishes the tagged version to Hex.pm
 
 ### Skipping Releases
 

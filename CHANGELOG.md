@@ -7,16 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 # Unreleased
 
-### Added
-- Added usage-rules.md for LLM agents
-
 ### Changed
+- `resource` raises `ArgumentError` for unknown presets, unknown function names in `:only`/`:except`, or when both are given
+- `all` passes unrecognized options such as `:prefix` on to `Ecto.Repo.all/2` instead of ignoring them
+- Generated schemas cast and require foreign keys; set ownership ids from trusted code, not user input
+- Generators ask before overwriting an existing file
 
 ### Removed
+- Removed the `bunt` dependency and the internal `EctoCooler.TestRepo` from the package
 
 ### Fixed
-
-### Security
+- Generated schemas cast nullable fields instead of silently dropping them
+- Generated schemas translate the `int`, `bool`, `json` and `text` types
+- Generated schemas and foreign keys use the Phoenix `binary_id` setting, like migrations
+- `ectc.gen.repo` uses the given schema name instead of guessing it from the repo name
+- Documented that `delete` raises `Ecto.StaleEntryError` for a missing record
 
 # [2.0.9]
 

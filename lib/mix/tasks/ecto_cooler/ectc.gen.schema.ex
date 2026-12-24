@@ -15,14 +15,7 @@ defmodule Mix.Tasks.Ectc.Gen.Schema do
 
   @impl Mix.Task
   def run(args) do
-    args
-    |> Schema.create_schema()
-    |> print_filepath()
-
-    args
-    |> Migration.create_migration()
-    |> print_filepath()
+    Schema.create_schema(args)
+    Migration.create_migration(args)
   end
-
-  defp print_filepath({:ok, filepath}), do: Mix.shell().info("* creating #{filepath}")
 end
