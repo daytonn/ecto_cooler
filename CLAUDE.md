@@ -30,6 +30,7 @@ EctoCooler is an Elixir library (Hex package) that eliminates boilerplate CRUD f
 **Key modules:**
 - `EctoCooler` (`lib/ecto_cooler.ex`) — Main module with `__using__`, `using_repo`, and `resource` macros
 - `EctoCooler.ResourceFunctions` (`lib/resource_functions.ex`) — Core CRUD implementations wrapping `Ecto.Repo` calls
+- `EctoCooler.Docs` (`lib/docs.ex`) — Documentation text for each generated function
 - `EctoCooler.OptionParser` (`lib/option_parser.ex`) — Parses resource options (`only`, `except`, `suffix`, presets like `:read`/`:read_write`)
 - `EctoCooler.Helpers` (`lib/helpers.ex`) — Utilities (schema naming, pluralization via `Drops.Inflector`)
 - `lib/mix/tasks/ecto_cooler/` — Mix tasks for code generation (`ectc.gen.repo`, `ectc.gen.schema`, `ectc.gen.migration`)

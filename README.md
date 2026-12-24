@@ -335,7 +335,7 @@ Accepts the following keyword options:
 - `order_by` - an Ecto order_by clause
 - `where` - a keyword list of field/value pairs to filter by
 
-Any other option (e.g. `prefix`) is passed on to `Ecto.Repo.all/2`.
+Any other option (e.g. `prefix`) is passed on to the repo.
 
 ```elixir
 iex> Posts.all()

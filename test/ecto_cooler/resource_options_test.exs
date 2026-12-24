@@ -49,6 +49,15 @@ defmodule EctoCooler.ResourceOptionsTest do
     end
   end
 
+  test "every generated function documents itself by its own name" do
+    {:docs_v1, _, _, _, _, _, entries} = Code.fetch_docs(EctoCooler.DocumentedPeople)
+
+    docs = for {{:function, name, _}, _, _, %{"en" => text}, _} <- entries, do: {name, text}
+
+    assert length(docs) == 13
+    for {name, text} <- docs, do: assert(text =~ "    #{name}(")
+  end
+
   test "suffixed functions reach the data store" do
     context = Module.concat(__MODULE__, "Suffix")
     {:ok, person} = context.create_person(%{first_name: "Test", last_name: "Person", age: 42})
